@@ -121,11 +121,10 @@ const Statistics = () => {
   // Превращаем ключи объекта в массив с правильным типом
   const categories = Object.keys(termsJSON.data) as CategoryKey[];
 
-  console.log(categories);
   return (
     <ScrollView>
       {categories.map((key) => (
-        <StatisticsItem 
+        <StatisticsItem key={ key}
           statsAll={statsJSON.data.stats[key]}
           statsDay={statsJSON.data.increase[key]}
           terms={ termsJSON.data[key]}
