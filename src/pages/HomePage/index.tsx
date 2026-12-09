@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Header from './commons/header';
 import Statistics  from './commons/statistics'
@@ -13,8 +14,10 @@ export default function HomePage() {
       locations={[0, 0.45, 0.75]}
       style={styles.linearGradient}
     >
-      <Header />
-      <Statistics />
+      <SafeAreaView style={{ flex: 1 }} edges={['top']}>
+        <Header />
+        <Statistics />
+      </SafeAreaView>
     </LinearGradient>
   );
 }
