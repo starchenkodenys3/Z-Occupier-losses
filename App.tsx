@@ -1,17 +1,18 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Provider } from 'react-redux';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import HomePage from './src/pages/HomePage'
 import AboutPage from './src/pages/AboutPage'
+import { store } from './src/redux/store';
 
 const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-    <NavigationContainer>
-      {/* <SafeAreaView style={{ flex: 1}}> */}
+    <Provider store={ store}>
+      <NavigationContainer>
         <Tab.Navigator
           initialRouteName="Home"
           screenOptions={{
@@ -41,8 +42,8 @@ export default function App() {
             }}
           />
         </Tab.Navigator>
-      {/* </SafeAreaView> */}
-    </NavigationContainer>
+      </NavigationContainer>
+    </Provider>
   );
 }
 
