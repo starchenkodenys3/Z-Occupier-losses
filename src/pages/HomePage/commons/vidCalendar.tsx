@@ -1,32 +1,28 @@
-import { View, StyleSheet, Text, Pressable } from 'react-native';
+import React from 'react';
+import { View, StyleSheet, Text } from 'react-native';
+import DateSelector from './dateSelector';
 
-export default function VidCalendar() { 
+export default function VidCalendar() {
   return (
     <View style={styles.container}>
-      <Text style={styles.date}>Станом на:</Text>
-      <Pressable>
-        <Text style={ styles.date}>{"<"}</Text>
-      </Pressable>
-      <Text style={styles.date}>10 лютого</Text>
-      <Pressable>
-        <Text style={styles.date}>{">"}</Text>
-      </Pressable>
+      <Text style={styles.label}>Станом на:</Text>
+      <DateSelector />
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
-    display: 'flex',
     flexDirection: 'row',
-    backgroundColor: 'white',
-    borderRadius: 10,
-    margin: 10,
-    padding: 5
+    alignItems: 'center', 
+    flexWrap: 'wrap', 
+    gap: 12,
+    marginVertical: 12, 
+    paddingHorizontal: 10,
   },
-  date: {
-    fontSize: 19,
+  label: {
+    fontSize: 16, 
     fontWeight: '600',
-    color: 'black'    
-  }
-})
+    color: '#FFFFFF',
+  },
+});

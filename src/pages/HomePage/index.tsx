@@ -4,16 +4,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Header from './commons/header';
 import Statistics from './commons/statistics';
-import { useAppDispatch } from '../../redux/hooks';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { addStats } from '../../redux/statsSlice';
 
 export default function HomePage() {
   const dispatch = useAppDispatch();
-  const test= "TestString";
+  const selectedDate = useAppSelector((state) => state.stats.selectedDate);
 
   useEffect(() => {
-    dispatch(addStats(test));
-  }, [test]);
+    dispatch(addStats("ttetet"));
+  }, [selectedDate, dispatch]);
   
 
   return (
