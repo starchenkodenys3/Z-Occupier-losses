@@ -1,4 +1,4 @@
-import {Image, Text, StyleSheet, ScrollView } from 'react-native';
+import {ScrollView } from 'react-native';
 import StatisticsItem from './statisticsItem';
 
 const statsJSON = {

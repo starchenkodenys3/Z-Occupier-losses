@@ -1,22 +1,26 @@
 import { View, Image, Text, StyleSheet } from 'react-native';
 import { SvgUri } from 'react-native-svg';
-import type { StatisticsItemProps} from './types'
+import type { StatisticsItemProps } from '../../../commons/types';
 
 const StatisticsItem = ({ statsAll, statsDay, terms }: StatisticsItemProps) => { 
   return (
     <View style={ styles.statsBlock}>
-      {/* <Image
-        style={styles.statsImage}
-        source={require('../../../icons/soldier.png')}
-        defaultSource={require('../../../icons/soldier.png')}
-      /> */}
       <SvgUri width={64} height={64} uri={terms.icon} />
-      <View style={ styles.textBlock}>
+
+      <View style={styles.textBlock}>
         <View style={ styles.numbers}>
-          <Text style={ styles.textAll}>{statsAll}</Text>
-          <Text style={styles.textDay}>(+{ statsDay})</Text>
+          <Text style={styles.textAll}>
+            {statsAll.toLocaleString('uk-UA')}
+          </Text>
+          {statsDay > 0 && (
+            <Text style={styles.textDay}>
+              (+{statsDay.toLocaleString('uk-UA')})
+            </Text>
+          )}
         </View>
-        <Text style={styles.text}>{terms.title}</Text>
+        <Text style={styles.text}>
+          {terms.title}
+        </Text>
       </View>    
     </View>
     )
@@ -24,7 +28,6 @@ const StatisticsItem = ({ statsAll, statsDay, terms }: StatisticsItemProps) => {
 
 const styles = StyleSheet.create({
   statsBlock: {
-    display: 'flex',
     flexDirection: 'row',
     marginTop: 10,
     borderBottomWidth: 1,
@@ -40,7 +43,6 @@ const styles = StyleSheet.create({
   },
 
   numbers: {
-    display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,

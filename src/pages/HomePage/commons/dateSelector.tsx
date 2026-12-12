@@ -6,19 +6,10 @@ import {
   StyleSheet,
   Platform,
 } from 'react-native';
-import DateTimePicker, {
-  DateTimePickerEvent,
-} from '@react-native-community/datetimepicker';
+import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks'; 
+import { toApiDateString } from '../../../utils/dateUtils';
 import { setSelectionDate } from '../../../redux/statsSlice';
-
-// Форматируем Date -> 'YYYY-MM-DD' без проблем с часовым поясом UTC
-const toApiDateString = (d: Date) => {
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
 
 export default function DateSelector() {
   const dispatch = useAppDispatch();
