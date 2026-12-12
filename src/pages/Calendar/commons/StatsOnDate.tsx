@@ -1,4 +1,4 @@
-import {View } from 'react-native';
+import {View, StyleSheet } from 'react-native';
 import StatsOnDateItem from './StatsOnDateItem';
 
 const statsJSON = {
@@ -120,7 +120,7 @@ export default function StatsOnDate() {
   const categories = Object.keys(termsJSON.data) as CategoryKey[];
 
   return (
-    <View>
+    <View style={ styles.grid}>
       {categories.map((key) => (
         <StatsOnDateItem key={ key}
           statsAll={statsJSON.data.stats[key]}
@@ -129,6 +129,14 @@ export default function StatsOnDate() {
         />
       ))}
     </View>
-  );
-
+  ); 
 }
+
+const styles = StyleSheet.create({
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 8, // вертикальный отступ между рядами плиток
+  },
+});

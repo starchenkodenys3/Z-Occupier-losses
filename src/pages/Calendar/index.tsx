@@ -2,7 +2,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import CalendatItem from './commons/CalendarItem';
+import CalendarItem from './commons/CalendarItem';
 import StatsOnDate from './commons/StatsOnDate';
 
 export default function Calendar() { 
@@ -20,7 +20,7 @@ export default function Calendar() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          <CalendatItem />
+          <CalendarItem />
           <StatsOnDate />
         </ScrollView>
       </SafeAreaView>

@@ -3,74 +3,51 @@ import { View, Text, StyleSheet } from 'react-native';
 import { SvgUri } from 'react-native-svg';
 import type { StatisticsItemProps } from '../../../commons/types';
 
-export default function StatsOnDateItem({
-  statsAll,
-  statsDay,
-  terms,
-}: StatisticsItemProps) {
+export default function StatsOnDateItem({statsAll, statsDay, terms}: StatisticsItemProps) {
   return (
-    <View style={styles.statsBlock}>
-      <View style={styles.iconWrapper}>
-        <SvgUri width={36} height={36} uri={terms.icon} />
-      </View>
+    <View style={styles.tile}>
+      <SvgUri width={32} height={32} uri={terms.icon} />
 
-      <View style={styles.textBlock}>
-        <View style={styles.numbers}>
-          <Text style={styles.textAll}>
-            {statsAll.toLocaleString('uk-UA')}
-          </Text>
-          {statsDay > 0 && (
-            <Text style={styles.textDay}>
-              (+{statsDay.toLocaleString('uk-UA')})
-            </Text>
-          )}
-        </View>
-        <Text style={styles.text} numberOfLines={2}>
-          {terms.title}
-        </Text>
-      </View>
+      <Text style={styles.textAll} numberOfLines={1} adjustsFontSizeToFit>
+        {statsAll.toLocaleString('uk-UA')}
+      </Text>
+
+      <Text style={styles.textDay}>
+        {statsDay > 0 ? `+${statsDay.toLocaleString('uk-UA')}` : '—'}
+      </Text>
+
+      <Text style={styles.title} numberOfLines={2}>
+        {terms.title}
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  statsBlock: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.25)', // полупрозрачная белая плашка, чтобы текст чётко читался на любом участке градиента
+  tile: {
+    width: '31.5%', // 3 плитки 
+    backgroundColor: 'rgba(255, 255, 255, 0.5)',
     borderRadius: 12,
     paddingVertical: 8,
-    paddingHorizontal: 12,
-    marginBottom: 8,
-  },
-  iconWrapper: {
-    width: 44,
-    height: 44,
+    paddingHorizontal: 6,
     alignItems: 'center',
-    justifyContent: 'center',
-  },
-  textBlock: {
-    flex: 1, // обязательно, чтобы длинный текст переносился, а не уходил за экран
-    marginLeft: 10,
-  },
-  numbers: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: 6,
+    justifyContent: 'space-between',
   },
   textAll: {
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: '800',
     color: '#111111',
+    marginTop: 1,
   },
   textDay: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#0057b8', // синий акцент для прироста за день
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#0057b8',
   },
-  text: {
-    fontSize: 13,
+  title: {
+    fontSize: 11,
     color: '#444444',
-    marginTop: 2,
+    textAlign: 'center',
+    lineHeight: 14,
   },
 });
