@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect} from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { Provider } from 'react-redux';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -6,13 +6,37 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import HomePage from './src/pages/HomePage';
 import AboutPage from './src/pages/AboutPage';
 import Calendar from './src/pages/Calendar';
+import Settings from './src/pages/Settings';
 import { store } from './src/redux/store';
+import { useAppSelector, useAppDispatch } from './src/redux/hooks';
+import { fetchTerms, fetchStatsByDate } from './src/redux/stats/statsAsync';
+import { loadSettings } from './src/redux/settings/settingsSlice';
 
 const Tab = createBottomTabNavigator();
 
-export default function App() {
+function AppNavigation() {
+  const dispatch = useAppDispatch();
+  const selectedDate = useAppSelector((state) => state.stats.selectedDate);
+  const isSettingsLoaded = useAppSelector((state) => state.settings.isLoaded);
+
+  useEffect(() => {
+    dispatch(loadSettings());
+  }, [isSettingsLoaded, dispatch]);
+
+  const language = useAppSelector((state) => state.settings.language);
+
+  useEffect(() => {
+    if (isSettingsLoaded) {
+      dispatch(fetchTerms(language));
+    }
+  }, [language, dispatch]);
+
+  
+  useEffect(() => {
+    dispatch(fetchStatsByDate(selectedDate));
+  }, [selectedDate, dispatch]);  
+
   return (
-    <Provider store={ store}>
       <NavigationContainer>
         <Tab.Navigator
           initialRouteName="Home"
@@ -42,6 +66,15 @@ export default function App() {
               )          
             }}
           />
+          <Tab.Screen name="Settings"
+            component={Settings}
+            options={{
+              tabBarLabel: "Settings",
+              tabBarIcon: ({ color, size }) => (
+                <FontAwesome name="gear" color={color} size={ size} />
+              )          
+            }}
+          />
           <Tab.Screen name="About"
             component={AboutPage}
             options={{
@@ -53,7 +86,13 @@ export default function App() {
           />
         </Tab.Navigator>
       </NavigationContainer>
-    </Provider>
   );
 }
 
+export default function App() { 
+  return (
+    <Provider store={store}>
+      <AppNavigation />
+    </Provider>
+  );
+} 

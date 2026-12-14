@@ -9,7 +9,7 @@ import {
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks'; 
 import { toApiDateString } from '../../../utils/dateUtils';
-import { setSelectionDate } from '../../../redux/statsSlice';
+import { setSelectionDate } from '../../../redux/stats/statsSlice';
 
 export default function DateSelector() {
   const dispatch = useAppDispatch();

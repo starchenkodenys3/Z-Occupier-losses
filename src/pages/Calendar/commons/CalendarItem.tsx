@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import { getTodayString } from '../../../utils/dateUtils';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
-import { setSelectionDate } from '../../../redux/statsSlice';
+import { setSelectionDate } from '../../../redux/stats/statsSlice';
 
 export default function CalendatItem() {
   const dispatch = useAppDispatch();
