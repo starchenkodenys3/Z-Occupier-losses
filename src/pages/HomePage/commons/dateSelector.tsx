@@ -1,21 +1,17 @@
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  Pressable,
-  StyleSheet,
-  Platform,
-} from 'react-native';
+import { useState } from 'react';
+import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks'; 
 import { toApiDateString } from '../../../utils/dateUtils';
 import { setSelectionDate } from '../../../redux/stats/statsSlice';
+import { useTranslation } from '../../../hooks/useTranslation';
 
 export default function DateSelector() {
   const dispatch = useAppDispatch();
   const selectedDateStr = useAppSelector((state) => state.stats.selectedDate);
+  const { language } = useTranslation();
+  const locale = language === 'ua' ? 'uk-UA' : 'en-US'
 
-  //const [date, setDate] = useState(new Date());
   const [showPicker, setShowPicker] = useState(false);
 
   // Превращаем строку из Redux в объект Date для работы пикера и кнопок
@@ -48,7 +44,7 @@ export default function DateSelector() {
     }
   };
 
-  const formattedDate = new Intl.DateTimeFormat('uk-UA', {
+  const formattedDate = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

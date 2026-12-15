@@ -4,10 +4,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useAppSelector, useAppDispatch } from '../../redux/hooks';
 import { resetSettings, setLanguageSetting, setThemeSetting } from '../../redux/settings/settingsSlice';
+import { useTranslation } from '../../hooks/useTranslation';
 
 export default function Settings() {
   const dispatch = useAppDispatch();
-  const language = useAppSelector((state) => state.settings.language);
+  const { t, language } = useTranslation();
   const theme = useAppSelector((state) => state.settings.theme);
 
   return (
@@ -20,17 +21,17 @@ export default function Settings() {
     >
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title}>Налаштування</Text>
+          <Text style={styles.title}>{t.settingsTitle}</Text>
 
           {/* Карточка выбора языка (сегментированные кнопки) */}
           <View style={styles.card}>
             <View style={styles.cardHeader}>
               <FontAwesome name="globe" size={18} color="#0057b8" />
-              <Text style={styles.subtitle}>Вибір мови</Text>
+              <Text style={styles.subtitle}>{t.languageSection}</Text>
             </View>
 
             <View style={styles.settingItem}>
-              <Text style={styles.text}>Мова інтерфейсу</Text>
+              <Text style={styles.text}>{t.interfaceLanguage}</Text>
 
               <View style={styles.segmentedControl}>
                 <Pressable
@@ -68,14 +69,14 @@ export default function Settings() {
           <View style={styles.card}>
             <View style={styles.cardHeader}>
               <FontAwesome name="adjust" size={18} color="#0057b8" />
-              <Text style={styles.subtitle}>Вибір теми</Text>
+              <Text style={styles.subtitle}>{t.themeSection}</Text>
             </View>
 
             <View style={styles.settingItem}>
               <View style={styles.labelBlock}>
-                <Text style={styles.text}>Темна тема</Text>
+                <Text style={styles.text}>{t.darkTheme}</Text>
                 <Text style={styles.subtext}>
-                  Синьо-жовта / Червоно-чорна
+                  {t.themeDescription}
                 </Text>
               </View>
 {/* trackColor={{ false: '#767577', true: '#ff7979' }}
@@ -100,7 +101,7 @@ thumbColor={theme === 'dark' ? '#d30000' : '#f4f3f4'} */}
           >
             <FontAwesome name="rotate-left" size={16} color="#d32f2f" />
             <Text style={styles.resetButtonText}>
-              Скинути налаштування за замовчуванням
+              {t.resetSettings}
             </Text>
           </Pressable>
         </ScrollView>

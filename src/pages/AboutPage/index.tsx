@@ -1,17 +1,12 @@
-import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Pressable,
-  Linking,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Linking } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { useTranslation } from '../../hooks/useTranslation';
 
 export default function AboutPage() {
+  const { t } = useTranslation();
+
   const openLink = async (url: string) => {
     const supported = await Linking.canOpenURL(url);
     if (supported) {
@@ -29,18 +24,15 @@ export default function AboutPage() {
     >
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title}>Про застосунок</Text>
+          <Text style={styles.title}>{t.aboutTitle}</Text>
 
           <View style={styles.card}>
-            <Text style={styles.subtitle}>Опис проєкту</Text>
-            <Text style={styles.text}>
-              Застосунок відображає щоденну статистику бойових втрат ворога за
-              офіційними даними Генерального штабу Збройних Сил України.
-            </Text>
+            <Text style={styles.subtitle}>{t.projectDescTitle}</Text>
+            <Text style={styles.text}>{t.projectDescText}</Text>
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.subtitle}>Джерела даних та посилання</Text>
+            <Text style={styles.subtitle}>{t.sourcesTitle}</Text>
 
             <Pressable
               onPress={() => openLink('https://russianwarship.rip')}
@@ -61,19 +53,19 @@ export default function AboutPage() {
               ]}
             >
               <FontAwesome name="shield" size={20} color="#0057b8" />
-              <Text style={styles.linkText}>Генеральний штаб ЗСУ</Text>
+              <Text style={styles.linkText}>{t.sourceZsu}</Text>
             </Pressable>
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.subtitle}>Розробник</Text>
+            <Text style={styles.subtitle}>{t.developerTitle}</Text>
             <View style={styles.authorRow}>
               <FontAwesome name="code" size={20} color="#0057b8" />
-              <Text style={styles.authorName}>Денис Старченко</Text>
+              <Text style={styles.authorName}>{t.developerName}</Text>
             </View>
           </View>
 
-          <Text style={styles.version}>Версія 1.0.0</Text>
+          <Text style={styles.version}>{t.version}</Text>
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>

@@ -11,6 +11,7 @@ import { store } from './src/redux/store';
 import { useAppSelector, useAppDispatch } from './src/redux/hooks';
 import { fetchTerms, fetchStatsByDate } from './src/redux/stats/statsAsync';
 import { loadSettings } from './src/redux/settings/settingsSlice';
+import { useTranslation } from './src/hooks/useTranslation';
 
 const Tab = createBottomTabNavigator();
 
@@ -23,7 +24,7 @@ function AppNavigation() {
     dispatch(loadSettings());
   }, [isSettingsLoaded, dispatch]);
 
-  const language = useAppSelector((state) => state.settings.language);
+  const { t, language } = useTranslation();
 
   useEffect(() => {
     if (isSettingsLoaded) {
@@ -51,7 +52,7 @@ function AppNavigation() {
           <Tab.Screen name="Home"
             component={HomePage}
             options={{
-              tabBarLabel: "Home",
+              tabBarLabel: t.tabHome,
               tabBarIcon: ({ color, size }) => (
                 <FontAwesome name="home" color={color} size={ size} />
               )          
@@ -60,7 +61,7 @@ function AppNavigation() {
           <Tab.Screen name="Calendar"
             component={Calendar}
             options={{
-              tabBarLabel: "Calendar",
+              tabBarLabel: t.tabCalendar,
               tabBarIcon: ({ color, size }) => (
                 <FontAwesome name="calendar" color={color} size={ size} />
               )          
@@ -69,7 +70,7 @@ function AppNavigation() {
           <Tab.Screen name="Settings"
             component={Settings}
             options={{
-              tabBarLabel: "Settings",
+              tabBarLabel: t.tabSettings,
               tabBarIcon: ({ color, size }) => (
                 <FontAwesome name="gear" color={color} size={ size} />
               )          
@@ -78,7 +79,7 @@ function AppNavigation() {
           <Tab.Screen name="About"
             component={AboutPage}
             options={{
-              tabBarLabel: "About",
+              tabBarLabel: t.tabAbout,
               tabBarIcon: ({ color, size }) => (
                 <FontAwesome name="question" color={color} size={ size} />
               )       
