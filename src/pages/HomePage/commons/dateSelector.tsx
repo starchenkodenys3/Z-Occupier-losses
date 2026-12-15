@@ -5,12 +5,15 @@ import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import { toApiDateString } from '../../../utils/dateUtils';
 import { setSelectionDate } from '../../../redux/stats/statsSlice';
 import { useTranslation } from '../../../hooks/useTranslation';
+import { useTheme } from '../../../hooks/useTheme';
 
 export default function DateSelector() {
   const dispatch = useAppDispatch();
   const selectedDateStr = useAppSelector((state) => state.stats.selectedDate);
   const { language } = useTranslation();
   const locale = language === 'ua' ? 'uk-UA' : 'en-US'
+
+  const { colors } = useTheme();
 
   const [showPicker, setShowPicker] = useState(false);
 

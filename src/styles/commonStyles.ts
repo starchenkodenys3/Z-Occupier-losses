@@ -9,12 +9,10 @@ export const commonStyles = StyleSheet.create({
   pageTitle: {
     fontSize: 24,
     fontWeight: '700',
-    color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: 8,
   },
   card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
     borderRadius: 16,
     padding: 16,
     gap: 12,
@@ -32,12 +30,10 @@ export const commonStyles = StyleSheet.create({
   cardSubtitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#111111',
   },
   bodyText: {
     fontSize: 15,
     lineHeight: 22,
-    color: '#333333',
   },
   pressed: {
     opacity: 0.65,

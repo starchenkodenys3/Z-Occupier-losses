@@ -5,37 +5,45 @@ import { useAppSelector, useAppDispatch } from '../../redux/hooks';
 import { resetSettings, setLanguageSetting, setThemeSetting } from '../../redux/settings/settingsSlice';
 import { useTranslation } from '../../hooks/useTranslation';
 import { commonStyles } from '../../styles/commonStyles';
+import { useTheme } from '../../hooks/useTheme';
 
 export default function Settings() {
   const dispatch = useAppDispatch();
+  const { colors } = useTheme();
   const { t, language } = useTranslation();
   const theme = useAppSelector((state) => state.settings.theme);
 
   return (
     <ScreenWrapper>
       <ScrollView contentContainerStyle={commonStyles.scrollContent}>
-        <Text style={commonStyles.pageTitle}>{t.settingsTitle}</Text>
+        <Text style={[commonStyles.pageTitle, {color: colors.textHeader}]}>
+          {t.settingsTitle}
+        </Text>
 
         {/* Карточка выбора языка (сегментированные кнопки) */}
-        <View style={commonStyles.card}>
+        <View style={[commonStyles.card, {backgroundColor: colors.cardBackground}]}>
           <View style={commonStyles.cardHeader}>
-            <FontAwesome name="globe" size={18} color="#0057b8" />
-            <Text style={commonStyles.cardSubtitle}>{t.languageSection}</Text>
+            <FontAwesome name="globe" size={18} color={ colors.accent} />
+            <Text style={[commonStyles.cardSubtitle, {color: colors.textPrimary}]}>
+              {t.languageSection}
+            </Text>
           </View>
 
           <View style={styles.settingItem}>
-            <Text style={commonStyles.bodyText}>{t.interfaceLanguage}</Text>
+            <Text style={[commonStyles.bodyText, {color: colors.textSecondary}]}>
+              {t.interfaceLanguage}
+            </Text>
 
             <View style={styles.segmentedControl}>
               <Pressable
                 style={[styles.segmentButton,
-                  language === 'ua' && styles.segmentButtonActive
+                  language === 'ua' && [styles.segmentButtonActive, {backgroundColor: colors.accent}]
                 ]}
                 onPress={() => dispatch(setLanguageSetting('ua'))}
               >
                 <Text
-                  style={[styles.segmentText,
-                    language === 'ua' && styles.segmentTextActive]}
+                  style={[styles.segmentText, {color: colors.textSecondary}, 
+                    language === 'ua' && [styles.segmentTextActive, {color: colors.accentContrast}]]}
                 >
                   UA
                 </Text>
@@ -43,13 +51,13 @@ export default function Settings() {
 
               <Pressable
                 style={[styles.segmentButton,
-                  language === 'en' && styles.segmentButtonActive
+                  language === 'en' && [styles.segmentButtonActive, {backgroundColor: colors.accent}]
                 ]}
                 onPress={ ()=> dispatch(setLanguageSetting('en'))}
               >
                 <Text
-                  style={[styles.segmentText,
-                    language === 'en' && styles.segmentTextActive]}
+                  style={[styles.segmentText, {color: colors.textSecondary},
+                    language === 'en' && [styles.segmentTextActive, {color: colors.accentContrast}]]}
                 >
                   EN
                 </Text>
@@ -59,27 +67,32 @@ export default function Settings() {
         </View>
 
         {/* Карточка выбора темы */}
-        <View style={commonStyles.card}>
+        <View style={[commonStyles.card, {backgroundColor: colors.cardBackground}]}>
           <View style={commonStyles.cardHeader}>
-            <FontAwesome name="adjust" size={18} color="#0057b8" />
-            <Text style={commonStyles.cardSubtitle}>{t.themeSection}</Text>
+            <FontAwesome name="adjust" size={18} color={ colors.accent} />
+            <Text style={[commonStyles.cardSubtitle, {color: colors.textPrimary}]}>
+              {t.themeSection}
+            </Text>
           </View>
 
           <View style={styles.settingItem}>
             <View style={styles.labelBlock}>
-              <Text style={commonStyles.bodyText}>{t.darkTheme}</Text>
+              <Text style={[commonStyles.bodyText, {color: colors.textSecondary}]}>
+                {t.darkTheme}
+              </Text>
               <Text style={styles.subtext}>
                 {t.themeDescription}
               </Text>
             </View>
-{/* trackColor={{ false: '#767577', true: '#ff7979' }}
-thumbColor={theme === 'dark' ? '#d30000' : '#f4f3f4'} */}
+
             <Switch
-              trackColor={{ false: '#767577', true: '#81b0ff' }}
-              thumbColor="#f4f3f4"
-              ios_backgroundColor="#3e3e3e"
+              trackColor={{ false: '#b0b8c4', true: '#ff7979' }}
+              thumbColor={colors.accent}
+              ios_backgroundColor="#b0b8c4"
               value={theme === 'dark'}
-              onValueChange={(isDark) => { dispatch(setThemeSetting(isDark?'dark':'light')) }}
+              onValueChange={(isDark) => {
+                dispatch(setThemeSetting(isDark ? 'dark' : 'light'));
+              }}
             />
           </View>
         </View>
@@ -87,13 +100,13 @@ thumbColor={theme === 'dark' ? '#d30000' : '#f4f3f4'} */}
         {/* Кнопка сброса настроек */}
         <Pressable
           style={({ pressed }) => [
-            styles.resetButton,
+            [styles.resetButton, {backgroundColor: colors.cardBackground}],
             pressed && commonStyles.pressed,
           ]}
           onPress={() => dispatch(resetSettings())}
         >
-          <FontAwesome name="rotate-left" size={16} color="#d32f2f" />
-          <Text style={styles.resetButtonText}>
+          <FontAwesome name="rotate-left" size={16} color={ colors.danger} />
+          <Text style={[styles.resetButtonText, {color: colors.danger}]}>
             {t.resetSettings}
           </Text>
         </Pressable>
@@ -136,7 +149,6 @@ const styles = StyleSheet.create({
   segmentText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#444444',
   },
   segmentTextActive: {
     color: '#FFFFFF',
@@ -147,7 +159,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
     borderRadius: 16,
     paddingVertical: 14,
     paddingHorizontal: 16,
@@ -161,6 +172,5 @@ const styles = StyleSheet.create({
   resetButtonText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#d32f2f',
   },
 });

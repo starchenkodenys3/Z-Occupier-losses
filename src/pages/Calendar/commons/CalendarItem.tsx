@@ -4,14 +4,17 @@ import { Calendar } from 'react-native-calendars';
 import { getTodayString } from '../../../utils/dateUtils';
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks';
 import { setSelectionDate } from '../../../redux/stats/statsSlice';
+import { useTheme } from '../../../hooks/useTheme';
 
 export default function CalendatItem() {
   const dispatch = useAppDispatch();
   const selectedDate = useAppSelector((state) => state.stats.selectedDate);
+  const { colors, isDark } = useTheme();
 
   return (
     <View style={styles.calendarCard}>
       <Calendar
+        key={ isDark? 'dark': 'light'}
         initialDate={selectedDate}
         maxDate={getTodayString()}
         minDate={'2022-02-24'}
@@ -19,16 +22,20 @@ export default function CalendatItem() {
           dispatch(setSelectionDate(day.dateString));
         }}
         theme={{
-          todayTextColor: '#0057b8',
-          arrowColor: '#0057b8',
+          calendarBackground: colors.calendarBg,
+          dayTextColor: colors.calendarDayText,
+          monthTextColor: colors.calendarMonthText,
+          textDisabledColor: colors.calendarDisabledText,
+          todayTextColor: colors.accent,
+          arrowColor: colors.accent,
           textMonthFontWeight: '700',
           textDayHeaderFontWeight: '600',
         }}
         markedDates={{
           [selectedDate]: {
             selected: true,
-            selectedColor: '#0057b8',
-            selectedTextColor: '#ffffff',
+            selectedColor: colors.accent,
+            selectedTextColor: colors.accentContrast,
           },
         }}
       />
