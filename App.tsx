@@ -12,6 +12,7 @@ import { useAppSelector, useAppDispatch } from './src/redux/hooks';
 import { fetchTerms, fetchStatsByDate } from './src/redux/stats/statsAsync';
 import { loadSettings } from './src/redux/settings/settingsSlice';
 import { useTranslation } from './src/hooks/useTranslation';
+import { useTheme } from './src/hooks/useTheme';
 
 const Tab = createBottomTabNavigator();
 
@@ -35,17 +36,21 @@ function AppNavigation() {
   
   useEffect(() => {
     dispatch(fetchStatsByDate(selectedDate));
-  }, [selectedDate, dispatch]);  
+  }, [selectedDate, dispatch]); 
+
+  const { colors } = useTheme();
 
   return (
       <NavigationContainer>
         <Tab.Navigator
           initialRouteName="Home"
           screenOptions={{
-            tabBarActiveTintColor: '#0057b8',
+            tabBarActiveTintColor: colors.tabBarActive,
+            tabBarInactiveTintColor: colors.tabBarInactive,
             headerShown: false,
             tabBarStyle: {
-              backgroundColor: '#ffd600'
+              backgroundColor: colors.tabBarBg,
+              borderTopColor: colors.borderColor
             }
           }}
         >

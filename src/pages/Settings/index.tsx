@@ -4,6 +4,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useAppSelector, useAppDispatch } from '../../redux/hooks';
 import { resetSettings, setLanguageSetting, setThemeSetting } from '../../redux/settings/settingsSlice';
 import { useTranslation } from '../../hooks/useTranslation';
+import { commonStyles } from '../../styles/commonStyles';
 
 export default function Settings() {
   const dispatch = useAppDispatch();
@@ -12,18 +13,18 @@ export default function Settings() {
 
   return (
     <ScreenWrapper>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{t.settingsTitle}</Text>
+      <ScrollView contentContainerStyle={commonStyles.scrollContent}>
+        <Text style={commonStyles.pageTitle}>{t.settingsTitle}</Text>
 
         {/* Карточка выбора языка (сегментированные кнопки) */}
-        <View style={styles.card}>
-          <View style={styles.cardHeader}>
+        <View style={commonStyles.card}>
+          <View style={commonStyles.cardHeader}>
             <FontAwesome name="globe" size={18} color="#0057b8" />
-            <Text style={styles.subtitle}>{t.languageSection}</Text>
+            <Text style={commonStyles.cardSubtitle}>{t.languageSection}</Text>
           </View>
 
           <View style={styles.settingItem}>
-            <Text style={styles.text}>{t.interfaceLanguage}</Text>
+            <Text style={commonStyles.bodyText}>{t.interfaceLanguage}</Text>
 
             <View style={styles.segmentedControl}>
               <Pressable
@@ -58,15 +59,15 @@ export default function Settings() {
         </View>
 
         {/* Карточка выбора темы */}
-        <View style={styles.card}>
-          <View style={styles.cardHeader}>
+        <View style={commonStyles.card}>
+          <View style={commonStyles.cardHeader}>
             <FontAwesome name="adjust" size={18} color="#0057b8" />
-            <Text style={styles.subtitle}>{t.themeSection}</Text>
+            <Text style={commonStyles.cardSubtitle}>{t.themeSection}</Text>
           </View>
 
           <View style={styles.settingItem}>
             <View style={styles.labelBlock}>
-              <Text style={styles.text}>{t.darkTheme}</Text>
+              <Text style={commonStyles.bodyText}>{t.darkTheme}</Text>
               <Text style={styles.subtext}>
                 {t.themeDescription}
               </Text>
@@ -87,7 +88,7 @@ thumbColor={theme === 'dark' ? '#d30000' : '#f4f3f4'} */}
         <Pressable
           style={({ pressed }) => [
             styles.resetButton,
-            pressed && styles.pressed,
+            pressed && commonStyles.pressed,
           ]}
           onPress={() => dispatch(resetSettings())}
         >
@@ -102,39 +103,6 @@ thumbColor={theme === 'dark' ? '#d30000' : '#f4f3f4'} */}
 }
 
 const styles = StyleSheet.create({
-  content: {
-    paddingVertical: 20,
-    paddingHorizontal: 5,
-    gap: 16,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
-    borderRadius: 16,
-    padding: 16,
-    gap: 12,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  subtitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#111111',
-  },
   settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -143,11 +111,6 @@ const styles = StyleSheet.create({
   },
   labelBlock: {
     flex: 1,
-  },
-  text: {
-    fontSize: 15,
-    lineHeight: 22,
-    color: '#333333',
   },
   subtext: {
     fontSize: 12,
@@ -199,8 +162,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     color: '#d32f2f',
-  },
-  pressed: {
-    opacity: 0.65,
   },
 });

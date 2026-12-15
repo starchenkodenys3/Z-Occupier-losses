@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, ScrollView, Pressable, Linking } from 'react-na
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useTranslation } from '../../hooks/useTranslation';
 import ScreenWrapper from '../../commons/ScreenWrapper'
+import { commonStyles } from '../../styles/commonStyles';
 
 export default function AboutPage() {
   const { t } = useTranslation();
@@ -15,22 +16,22 @@ export default function AboutPage() {
 
   return (
     <ScreenWrapper>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{t.aboutTitle}</Text>
+      <ScrollView contentContainerStyle={commonStyles.scrollContent}>
+        <Text style={commonStyles.pageTitle}>{t.aboutTitle}</Text>
 
-        <View style={styles.card}>
-          <Text style={styles.subtitle}>{t.projectDescTitle}</Text>
-          <Text style={styles.text}>{t.projectDescText}</Text>
+        <View style={commonStyles.card}>
+          <Text style={commonStyles.cardSubtitle}>{t.projectDescTitle}</Text>
+          <Text style={commonStyles.bodyText}>{t.projectDescText}</Text>
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.subtitle}>{t.sourcesTitle}</Text>
+        <View style={commonStyles.card}>
+          <Text style={commonStyles.cardSubtitle}>{t.sourcesTitle}</Text>
 
           <Pressable
             onPress={() => openLink('https://russianwarship.rip')}
             style={({ pressed }) => [
               styles.linkButton,
-              pressed && styles.pressed,
+              pressed && commonStyles.pressed,
             ]}
           >
             <FontAwesome name="globe" size={20} color="#0057b8" />
@@ -41,7 +42,7 @@ export default function AboutPage() {
             onPress={() => openLink('https://zsu.gov.ua')}
             style={({ pressed }) => [
               styles.linkButton,
-              pressed && styles.pressed,
+              pressed && commonStyles.pressed,
             ]}
           >
             <FontAwesome name="shield" size={20} color="#0057b8" />
@@ -49,8 +50,8 @@ export default function AboutPage() {
           </Pressable>
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.subtitle}>{t.developerTitle}</Text>
+        <View style={commonStyles.card}>
+          <Text style={commonStyles.cardSubtitle}>{t.developerTitle}</Text>
           <View style={styles.authorRow}>
             <FontAwesome name="code" size={20} color="#0057b8" />
             <Text style={styles.authorName}>{t.developerName}</Text>
@@ -64,39 +65,6 @@ export default function AboutPage() {
 }
 
 const styles = StyleSheet.create({
-  content: {
-    paddingVertical: 20,
-    paddingHorizontal: 5,
-    gap: 16,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  card: {
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
-    borderRadius: 16,
-    padding: 16,
-    gap: 10,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-  },
-  subtitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#111111',
-  },
-  text: {
-    fontSize: 15,
-    lineHeight: 22,
-    color: '#333333',
-  },
   linkButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -105,9 +73,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#F2F6FC',
     borderRadius: 10,
     gap: 12,
-  },
-  pressed: {
-    opacity: 0.6,
   },
   linkText: {
     fontSize: 15,
