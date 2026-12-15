@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import DateSelector from './dateSelector';
+import DateSelector from './DateSelector';
 import { useTranslation } from '../../../hooks/useTranslation';
 
 export default function VidCalendar() {

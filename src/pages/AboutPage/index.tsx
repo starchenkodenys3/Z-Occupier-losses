@@ -1,8 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, Pressable, Linking } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useTranslation } from '../../hooks/useTranslation';
+import ScreenWrapper from '../../commons/ScreenWrapper'
 
 export default function AboutPage() {
   const { t } = useTranslation();
@@ -15,68 +14,56 @@ export default function AboutPage() {
   };
 
   return (
-    <LinearGradient
-      colors={['#0057b8', '#ffffff', '#ffd600']}
-      start={{ x: 0.0, y: 0.3 }}
-      end={{ x: 0.7, y: 1.0 }}
-      locations={[0, 0.45, 0.75]}
-      style={styles.linearGradient}
-    >
-      <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title}>{t.aboutTitle}</Text>
+    <ScreenWrapper>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>{t.aboutTitle}</Text>
 
-          <View style={styles.card}>
-            <Text style={styles.subtitle}>{t.projectDescTitle}</Text>
-            <Text style={styles.text}>{t.projectDescText}</Text>
+        <View style={styles.card}>
+          <Text style={styles.subtitle}>{t.projectDescTitle}</Text>
+          <Text style={styles.text}>{t.projectDescText}</Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.subtitle}>{t.sourcesTitle}</Text>
+
+          <Pressable
+            onPress={() => openLink('https://russianwarship.rip')}
+            style={({ pressed }) => [
+              styles.linkButton,
+              pressed && styles.pressed,
+            ]}
+          >
+            <FontAwesome name="globe" size={20} color="#0057b8" />
+            <Text style={styles.linkText}>API russianwarship.rip</Text>
+          </Pressable>
+
+          <Pressable
+            onPress={() => openLink('https://zsu.gov.ua')}
+            style={({ pressed }) => [
+              styles.linkButton,
+              pressed && styles.pressed,
+            ]}
+          >
+            <FontAwesome name="shield" size={20} color="#0057b8" />
+            <Text style={styles.linkText}>{t.sourceZsu}</Text>
+          </Pressable>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.subtitle}>{t.developerTitle}</Text>
+          <View style={styles.authorRow}>
+            <FontAwesome name="code" size={20} color="#0057b8" />
+            <Text style={styles.authorName}>{t.developerName}</Text>
           </View>
+        </View>
 
-          <View style={styles.card}>
-            <Text style={styles.subtitle}>{t.sourcesTitle}</Text>
-
-            <Pressable
-              onPress={() => openLink('https://russianwarship.rip')}
-              style={({ pressed }) => [
-                styles.linkButton,
-                pressed && styles.pressed,
-              ]}
-            >
-              <FontAwesome name="globe" size={20} color="#0057b8" />
-              <Text style={styles.linkText}>API russianwarship.rip</Text>
-            </Pressable>
-
-            <Pressable
-              onPress={() => openLink('https://zsu.gov.ua')}
-              style={({ pressed }) => [
-                styles.linkButton,
-                pressed && styles.pressed,
-              ]}
-            >
-              <FontAwesome name="shield" size={20} color="#0057b8" />
-              <Text style={styles.linkText}>{t.sourceZsu}</Text>
-            </Pressable>
-          </View>
-
-          <View style={styles.card}>
-            <Text style={styles.subtitle}>{t.developerTitle}</Text>
-            <View style={styles.authorRow}>
-              <FontAwesome name="code" size={20} color="#0057b8" />
-              <Text style={styles.authorName}>{t.developerName}</Text>
-            </View>
-          </View>
-
-          <Text style={styles.version}>{t.version}</Text>
-        </ScrollView>
-      </SafeAreaView>
-    </LinearGradient>
+        <Text style={styles.version}>{t.version}</Text>
+      </ScrollView>
+    </ScreenWrapper>
   );
 }
 
 const styles = StyleSheet.create({
-  linearGradient: {
-    flex: 1,
-    paddingHorizontal: 15,
-  },
   content: {
     paddingVertical: 20,
     paddingHorizontal: 5,
