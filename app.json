@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "my-react-navite-expo-app",
+    "name": "Втрати окупанта",
     "slug": "my-react-navite-expo-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.denysstarchenko.warstats",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -23,6 +24,11 @@
     },
     "plugins": [
       "@react-native-community/datetimepicker"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f4faf79a-d63d-4866-82ee-f624b8d1d095"
+      }
+    }
   }
 }
