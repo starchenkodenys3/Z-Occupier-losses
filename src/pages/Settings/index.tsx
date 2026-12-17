@@ -34,7 +34,7 @@ export default function Settings() {
               {t.interfaceLanguage}
             </Text>
 
-            <View style={styles.segmentedControl}>
+            <View style={[styles.segmentedControl, { backgroundColor: colors.subBlockBackground }]}>
               <Pressable
                 style={[styles.segmentButton,
                   language === 'ua' && [styles.segmentButtonActive, {backgroundColor: colors.accent}]
@@ -80,7 +80,7 @@ export default function Settings() {
               <Text style={[commonStyles.bodyText, {color: colors.textSecondary}]}>
                 {t.darkTheme}
               </Text>
-              <Text style={styles.subtext}>
+              <Text style={[styles.subtext, {color: colors.textSecondary}]}>
                 {t.themeDescription}
               </Text>
             </View>
@@ -100,7 +100,7 @@ export default function Settings() {
         {/* Кнопка сброса настроек */}
         <Pressable
           style={({ pressed }) => [
-            [styles.resetButton, {backgroundColor: colors.cardBackground}],
+            styles.resetButton, {backgroundColor: colors.cardBackground},
             pressed && commonStyles.pressed,
           ]}
           onPress={() => dispatch(resetSettings())}
@@ -127,13 +127,11 @@ const styles = StyleSheet.create({
   },
   subtext: {
     fontSize: 12,
-    color: '#666666',
     marginTop: 2,
   },
   // Стили сегментированного переключателя языка
   segmentedControl: {
     flexDirection: 'row',
-    backgroundColor: '#E8EEF5',
     borderRadius: 10,
     padding: 3,
     gap: 4,

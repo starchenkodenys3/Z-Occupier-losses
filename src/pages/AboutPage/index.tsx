@@ -40,7 +40,7 @@ export default function AboutPage() {
           <Pressable
             onPress={() => openLink('https://russianwarship.rip')}
             style={({ pressed }) => [
-              [styles.linkButton, {backgroundColor: colors.subBlockBackground}],
+              styles.linkButton, {backgroundColor: colors.subBlockBackground},
               pressed && commonStyles.pressed,
             ]}
           >
@@ -53,7 +53,7 @@ export default function AboutPage() {
           <Pressable
             onPress={() => openLink('https://zsu.gov.ua')}
             style={({ pressed }) => [
-              [styles.linkButton, {backgroundColor: colors.subBlockBackground}],
+              styles.linkButton, {backgroundColor: colors.subBlockBackground},
               pressed && commonStyles.pressed,
             ]}
           >

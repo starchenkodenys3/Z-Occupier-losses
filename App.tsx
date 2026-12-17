@@ -23,7 +23,7 @@ function AppNavigation() {
 
   useEffect(() => {
     dispatch(loadSettings());
-  }, [isSettingsLoaded, dispatch]);
+  }, [dispatch]);
 
   const { t, language } = useTranslation();
 
@@ -31,7 +31,7 @@ function AppNavigation() {
     if (isSettingsLoaded) {
       dispatch(fetchTerms(language));
     }
-  }, [language, dispatch]);
+  }, [isSettingsLoaded, language, dispatch]);
 
   
   useEffect(() => {

@@ -21,9 +21,13 @@ export interface ThemeColors {
 }
 
 export const lightTheme: ThemeColors = {
-  gradientColors: ['#0057b8', '#ffffff', '#ffd600'],
+  gradientColors: [
+    'rgba(0, 87, 184, 0.7)',
+    'rgba(255, 255, 255, 0.7)',
+    'rgba(255, 214, 0, 0.7)',
+  ],
   cardBackground: 'rgba(255, 255, 255, 0.92)',
-  tileBackground: 'rgba(255, 255, 255, 0.9)',
+  tileBackground: 'rgba(255, 255, 255, 0.5)',
   subBlockBackground: '#F2F6FC',
   textPrimary: '#111111',
   textSecondary: '#444444',
@@ -43,9 +47,13 @@ export const lightTheme: ThemeColors = {
 };
 
 export const darkTheme: ThemeColors = {
-  gradientColors: ['#c60000', '#380000', '#0a0a0a'],
+  gradientColors: [
+    'rgba(198, 0, 0, 0.65)',
+    'rgba(56, 0, 0, 0.75)',
+    'rgba(10, 10, 10, 0.95)',
+  ],
   cardBackground: 'rgba(24, 24, 24, 0.92)',
-  tileBackground: 'rgba(28, 28, 28, 0.9)',
+  tileBackground: 'rgba(28, 28, 28, 0.5)',
   subBlockBackground: '#262626',
   textPrimary: '#F5F5F5',
   textSecondary: '#B0B0B0',

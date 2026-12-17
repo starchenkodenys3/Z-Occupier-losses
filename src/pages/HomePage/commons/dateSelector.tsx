@@ -57,7 +57,7 @@ export default function DateSelector() {
 
   return (
     <View>
-      <View style={styles.container}>
+      <View style={[styles.container, {backgroundColor: colors.cardBackground}]}>
         <Pressable
           onPress={() => changeDay(-1)}
           disabled={isMinDate}
@@ -67,7 +67,12 @@ export default function DateSelector() {
             pressed && !isMinDate && styles.pressed,
           ]}
         >
-          <Text style={[styles.arrow, isMinDate && styles.disabledArrow]}>
+          <Text
+            style={[
+              styles.arrow,
+              { color: isMinDate ? colors.calendarDisabledText : colors.accent },
+            ]}
+          >
             {'<'}
           </Text>
         </Pressable>
@@ -76,7 +81,9 @@ export default function DateSelector() {
           onPress={() => setShowPicker(true)}
           style={({ pressed }) => pressed && styles.pressed}
         >
-          <Text style={styles.dateText}>{formattedDate}</Text>
+          <Text style={[styles.dateText, {color: colors.textPrimary}]}>
+            {formattedDate}
+          </Text>
         </Pressable>
 
         <Pressable
@@ -88,7 +95,12 @@ export default function DateSelector() {
             pressed && !isToday && styles.pressed,
           ]}
         >
-          <Text style={[styles.arrow, isToday && styles.disabledArrow]}>
+          <Text
+            style={[
+              styles.arrow,
+              { color: isToday ? colors.calendarDisabledText : colors.accent },
+            ]}
+          >
             {'>'}
           </Text>
         </Pressable>
@@ -142,7 +154,7 @@ const styles = StyleSheet.create({
   dateText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#111111',
+
     marginHorizontal: 12,
   },
 });

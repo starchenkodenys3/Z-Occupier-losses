@@ -1,24 +1,30 @@
 import { View, Image, Text, StyleSheet } from 'react-native';
 import { SvgUri } from 'react-native-svg';
 import type { StatisticsItemProps } from '../../../commons/types';
+import { useTheme } from '../../../hooks/useTheme';
+import { useTranslation } from '../../../hooks/useTranslation';
 
 const StatisticsItem = ({ statsAll, statsDay, terms }: StatisticsItemProps) => { 
+  const { colors } = useTheme();
+  const { language } = useTranslation();
+  const locale = language === 'ua' ? 'uk-UA' : 'en-US';
+
   return (
-    <View style={ styles.statsBlock}>
+    <View style={[styles.statsBlock, { borderBottomColor: colors.borderColor }]}>
       <SvgUri width={64} height={64} uri={terms.icon} />
 
       <View style={styles.textBlock}>
         <View style={ styles.numbers}>
-          <Text style={styles.textAll}>
-            {statsAll.toLocaleString('uk-UA')}
+          <Text style={[styles.textAll, {color: colors.textPrimary}]}>
+            {statsAll.toLocaleString(locale)}
           </Text>
           {statsDay > 0 && (
-            <Text style={styles.textDay}>
-              (+{statsDay.toLocaleString('uk-UA')})
+            <Text style={[styles.textDay, {color: colors.accent}]}>
+              (+{statsDay.toLocaleString(locale)})
             </Text>
           )}
         </View>
-        <Text style={styles.text}>
+        <Text style={[styles.text, {color: colors.textSecondary}]}>
           {terms.title}
         </Text>
       </View>    
@@ -33,12 +39,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     paddingBottom: 10
   },
-
-  statsImage: {
-    height: 105,
-    width: 115
-  },
   textBlock: {
+    flex: 1,
     marginLeft: 10
   },
 
@@ -51,16 +53,13 @@ const styles = StyleSheet.create({
   textAll: {
     fontSize: 24,
     fontWeight: '900',
-    color: 'black'
   },
   textDay: {
     fontSize: 20,
     fontWeight: '500',
-    color: 'black'
   },
   text: {
     fontSize: 18,
-    color: 'black'
   }
 });
 

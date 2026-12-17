@@ -2,14 +2,16 @@ import React from 'react';
 import { ScrollView, ActivityIndicator, Text, View, StyleSheet } from 'react-native';
 import StatisticsItem from './statisticsItem';
 import { useAppSelector } from '../../../redux/hooks';
+import { useTheme } from '../../../hooks/useTheme';
 
 export default function Statistics() {
+  const { colors } = useTheme();
   const { statsData, terms, isLoading, error } = useAppSelector((state) => state.stats);
 
   if (isLoading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#0057b8" />
+        <ActivityIndicator size="large" color={ colors.accent} />
       </View>
     );
   }
@@ -17,7 +19,7 @@ export default function Statistics() {
   if (error) {
     return (
       <View style={styles.center}>
-        <Text style={styles.errorText}>{error}</Text>
+        <Text style={[styles.errorText, {color: colors.danger}]}>{error}</Text>
       </View>
     );
   }
@@ -50,7 +52,6 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   errorText: {
-    color: '#d32f2f',
     fontSize: 16,
     textAlign: 'center',
   },
