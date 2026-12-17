@@ -24,6 +24,14 @@ A mobile application built with **React Native (Expo)** and **TypeScript** for t
 
 ---
 
+## 📱 Screenshots
+
+|                                  Home (Light)                                  |                                  Home (Dark)                                  |                                  Calendar                                  |                                  Settings                                  |
+| :----------------------------------------------------------------------------: | :---------------------------------------------------------------------------: | :------------------------------------------------------------------------: | :------------------------------------------------------------------------: |
+| <img src="./assets/screenshots/home-light.jpg" width="210" alt="Home Light" /> | <img src="./assets//screenshots/home-dark.jpg" width="210" alt="Home Dark" /> | <img src="./assets/screenshots/calendar.jpg" width="210" alt="Calendar" /> | <img src="./assets/screenshots/settings.jpg" width="210" alt="Settings" /> |
+
+---
+
 ## 🛠 Tech Stack
 
 - **Core:** React Native, Expo SDK, TypeScript
