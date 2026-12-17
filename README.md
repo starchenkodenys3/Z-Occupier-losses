@@ -1,6 +1,7 @@
 # 🇺🇦 Enemy Combat Losses Tracker (Втрати окупанта)
 
 A mobile application built with **React Native (Expo)** and **TypeScript** for tracking daily enemy combat losses based on official data from the General Staff of the Armed Forces of Ukraine.
+[![Download APK](https://shields.io)](https://github.com/starchenkodenys3/Z-Occupier-losses/releases/latest)
 
 ---
 
@@ -75,9 +76,9 @@ src/
 
 ---
 
-## 📦 Building Android APK (EAS Build)
+## 📲 Download & Build Android APK
 
-The project is configured for cloud `.apk` builds via Expo Application Services:
+You can download the pre-built `.apk` directly from the [GitHub Releases](https://github.com/starchenkodenys3/Z-Occupier-losses/releases/latest) page or build it yourself via Expo Application Services:
 
 ```bash
 eas build -p android --profile preview
